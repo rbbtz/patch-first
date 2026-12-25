@@ -1,0 +1,33 @@
+.stage { --ground: var(--ink); --on: #fff; --wide: 88%; }
+.stage .btn.full { background: #fff; color: var(--ink); border-color: #fff; }
+.sky { margin-top: clamp(20px, 3vw, 44px); }
+.sky svg { display: block; width: 100%; overflow: visible; }
+.sky circle { fill: #ffffff1c; stroke: var(--blue); stroke-width: 1.5; cursor: pointer; transition: stroke-width .2s; }
+.sky .warm circle { fill: var(--pale); stroke: var(--pale); }
+.sky .hot circle { fill: var(--coral); stroke: var(--coral); }
+.sky g:hover circle, .sky g:focus-visible circle, .sky g.on circle { stroke: #fff; stroke-width: 5; }
+.sky g:focus { outline: none; }
+.sky line { stroke: #ffffff55; }
+.sky text { fill: #fff; font-size: 15px; }
+figcaption { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 16px; margin-top: 12px; }
+figcaption i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--blue); margin-right: 8px; vertical-align: -2px; }
+figcaption .hot { background: var(--coral); border-color: var(--coral); }
+figcaption .warm { background: var(--pale); border-color: var(--pale); }
+.one { margin-top: 22px; min-height: 96px; max-width: 74ch; }
+.one b { font-size: 24px; letter-spacing: -.02em; }
+.try { background: var(--blue); display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px clamp(28px, 5vw, 80px); }
+.try div p { margin-top: 14px; max-width: 46ch; }
+.try .row { margin-top: 14px; }
+.try label.btn { text-align: center; }
+#pick:focus-visible + *, label.btn:has(+ #pick:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.group { display: grid; grid-template-columns: minmax(200px, 1fr) 2.6fr; gap: 20px clamp(24px, 4vw, 64px); }
+.group p { margin-top: 10px; max-width: 34ch; }
+.tonight { background: var(--coral); }
+.week { background: var(--pale); }
+.release { background: var(--mist); }
+.group li { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: 4px 24px; padding: 15px 0; border-top: 2px solid var(--ink); align-items: baseline; }
+.group li b { font-size: 21px; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.group li p { grid-column: 1 / -1; margin: 0; max-width: 74ch; font-size: 17px; }
+.group .odds { font-variant-numeric: tabular-nums; text-align: right; }
+.group .btn { margin-top: 18px; }
+@media (max-width: 860px) { .try, .group { grid-template-columns: minmax(0, 1fr); } .group li { grid-template-columns: minmax(0, 1fr) auto; } .group li .fix { grid-column: 1 / -1; grid-row: 2; } }

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patch First</title>
+<meta name="description" content="Finds the known security holes in your dependencies and puts the ones attackers use first.">
+<meta name="author" content="Rob Betz">
+<link rel="canonical" href="https://rbbtz.github.io/patch-first/">
+<meta property="og:type" content="website"><meta property="og:title" content="Patch First"><meta property="og:description" content="Finds the known security holes in your dependencies and puts the ones attackers use first."><meta property="og:url" content="https://rbbtz.github.io/patch-first/"><meta property="og:image" content="https://rbbtz.github.io/patch-first/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23253122'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23f48067'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="src/font.woff2">
+<link rel="stylesheet" href="src/system.css">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main>
+<div class="stage">
+<header class="bar"><p>Patch First</p><a href="https://rbbtz.github.io/">Rob Betz</a></header>
+<section class="hero"><h1 id="headline" aria-live="polite"></h1><p class="lede" id="lede">Security scanners hand over long lists sorted by how bad a hole could be. This sorts them by whether anyone is using them. <span id="what"></span></p>
+<figure class="sky"><svg id="sky" role="group" aria-label="Each circle is one hole"></svg><figcaption><span><i class="hot"></i>Used in attacks</span><span><i class="warm"></i>10% chance or more</span><span><i></i>Less likely</span><span>Bigger means more severe</span></figcaption></figure><div id="one" class="one" role="status"></div>
+</section>
+</div>
+<section class="panel try"><div><h2>Check your own</h2><p>Paste a <b>package.json</b>, <b>package-lock.json</b> or <b>requirements.txt</b>. Package names and versions go to OSV, and the numbers of any holes go to FIRST. Nothing is stored here.</p></div><form id="form"><label class="sr" for="file">Your dependency file</label><textarea class="field" id="file" spellcheck="false" placeholder="requests==2.25.0&#10;jinja2==2.11.2"></textarea><p class="row"><button class="btn full">Find what to patch</button><label class="btn" for="pick">Choose a file</label><input class="sr" type="file" id="pick" accept=".json,.txt"><button type="button" class="btn" id="sample">Back to the sample</button></p><p id="say" role="status"></p></form></section>
+<div id="lists"></div><section class="panel facts" aria-label="About this tool"><div><h2 class="mid">How it works</h2><ul><li>OSV lists the known holes in each version.</li><li>CISA says which ones have been used in real attacks. Those come first.</li><li>FIRST gives the chance of an attack in the next 30 days. That sets the rest of the order.</li></ul></div><div><h2 class="mid">What it cannot tell you</h2><ul><li>Whether your code ever reaches the weak part of a package.</li><li>Whether an attack is happening to you. The attack list covers everyone.</li><li>Anything about holes nobody has reported yet.</li></ul></div><div><h2 class="mid">Where the data comes from</h2><ul><li><a href="https://osv.dev">OSV</a>, the open vulnerability database.</li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA</a>, Known Exploited Vulnerabilities.</li><li><a href="https://www.first.org/epss/">FIRST</a>, the Exploit Prediction Scoring System.</li></ul></div></section>
+</main>
+<footer><p>By <a href="https://github.com/rbbtz">Rob Betz</a></p><p><a href="https://github.com/rbbtz/patch-first">See the code</a></p><p><a href="https://rbbtz.github.io/#all">All thirty projects</a></p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
